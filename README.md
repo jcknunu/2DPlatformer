@@ -36,6 +36,11 @@ This project is currently on-going, but it has taught me various mechanics that 
 
 Aside from the programming, I also learned how to make and export a sprite sheet with Aseprite. I realized by making my own sprites that it's a really good idea to draw out the sprites beforehand, so you have an idea of how it will look in the actual game.
 
+(Picture of the main character PBR-01 in Aseprite):
+
+<img width="852" height="430" alt="Screenshot 2026-11-29 155023" src="https://github.com/user-attachments/assets/d51819a9-5709-43ec-a588-1fba46dd03f1" />
+
+
 
 ## Reflections
 Coyote time is a mechanic in most platforming games which allows a player to jump a few frames after walking off a ledge, making the platforming feel more responsive and fair. 
