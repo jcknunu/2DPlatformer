@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bgu6dpig4h56f"]
+
+[ext_resource type="Script" uid="uid://dxho8kwid86c4" path="res://scripts/enemy1.gd" id="1_3sg7k"]
+[ext_resource type="Texture2D" uid="uid://dknvkssga254" path="res://assets/sprites/enemy.png" id="1_sxam2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_whep0"]
+radius = 36.013885
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hr5ox"]
+
+[node name="Enemy" type="StaticBody2D" unique_id=259022070]
+script = ExtResource("1_3sg7k")
+knockback_force = 600
+knockback_time = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485483271]
+texture = ExtResource("1_sxam2")
+
+[node name="RightCollide" type="RayCast2D" parent="." unique_id=602158849]
+target_position = Vector2(50, 0)
+collision_mask = 2
+
+[node name="LeftCollide" type="RayCast2D" parent="." unique_id=620165163]
+target_position = Vector2(-47, 0)
+collision_mask = 2
+
+[node name="Collide" type="Area2D" parent="." unique_id=650880067]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collide" unique_id=1186464961]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_whep0")
+
+[node name="UpCollide" type="Area2D" parent="." unique_id=239189419]
+position = Vector2(0, -37)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpCollide" unique_id=211016977]
+scale = Vector2(2.0803473, 0.63060874)
+shape = SubResource("RectangleShape2D_hr5ox")
+
+[connection signal="body_entered" from="Collide" to="." method="_on_collide_body_entered"]
+[connection signal="body_entered" from="UpCollide" to="." method="_on_up_collide_body_entered"]
